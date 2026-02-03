@@ -17,7 +17,7 @@ from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.exceptions import TelegramBadRequest
 
 # ================== настройки ==================
-BOT_TOKEN = os.getenv("8534731207:AAETSHi1Og8Ff_jcO-jVvs5K5OWUTiu6W6Q")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 ADMINS = [8216444065]
 
@@ -1143,3 +1143,4 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
