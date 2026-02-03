@@ -15,6 +15,7 @@ from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.types import CallbackQuery, Message
 from aiogram.utils.keyboard import InlineKeyboardBuilder
 from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramForbiddenError
 
 # ================== настройки ==================
 BOT_TOKEN = os.getenv("BOT_TOKEN")
@@ -537,13 +538,21 @@ async def noop(call: CallbackQuery):
 # ================== команды ==================
 @dp.message(Command("start"))
 async def cmd_start(message: Message):
-    await ensure_user(message.from_user.id, message.from_user.username, message.from_user.first_name)
-    await message.answer(
-        "🎮 <b>Малиновка РП — Карточки</b>\n\n"
-        "Бот успешно запущен и готов к работе.\n"
-        "Добавьте персонажей и отмечайте покупки. Уведомления придут автоматически (если включены).",
-        reply_markup=kb_main(message.from_user.id)
+    await ensure_user(
+        message.from_user.id,
+        message.from_user.username,
+        message.from_user.first_name
     )
+
+    try:
+        await message.answer(
+            "🎮 <b>Малиновка РП — Карточки</b>\n\n"
+            "Бот успешно запущен и готов к работе.\n"
+            "Добавьте персонажей и отмечайте покупки.",
+            reply_markup=kb_main(message.from_user.id)
+        )
+    except TelegramForbiddenError:
+        return
 
 @dp.message(Command("help"))
 async def cmd_help(message: Message):
@@ -1143,4 +1152,5 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
 
